@@ -25,11 +25,13 @@ I saw less flicker with the option enabled on my own monitor. I haven't measured
 
 With HDR off, open **Gaming → SDR Brightness**. This changes how the panel responds to the image. Use **Image → Brightness** for the separate numeric brightness slider.
 
-| Mode | What to expect |
+| Mode | How it works in SDR |
 |---|---|
-| Uniform | The standard SDR mode. Use this as your baseline. |
-| Dynamic | Brightness can vary with how much of the picture is bright. |
-| Dynamic High | An experimental alternative that uses the panel mode also used by Peak 1000. The input stays in SDR. There is no guaranteed peak brightness. |
+| **Uniform** | Uses the standard SDR panel setting. Brightness stays nearly constant as the amount of white on screen changes. |
+| **Dynamic** | Reuses the **DisplayHDR True Black 400** panel brightness command. Small highlights get brighter as the rest of the picture gets darker. |
+| **Dynamic High** | Reuses the **HDR Peak 1000** panel brightness command. This experimental option gave the strongest boost to very small highlights on my unit. |
+
+The MSI 322UR X24 inspired Dynamic. Seeing how [APL Stabilize High on the Gigabyte AORUS FO32U2P](https://tftcentral.co.uk/reviews/gigabyte-aorus-fo32u2p) handled small highlights gave me the idea for Dynamic High. All three modes keep the input and colour processing in SDR. The HDR names identify which panel command is reused. Neither name guarantees a particular brightness in nits.
 
 For **Gaming → Corner Uniformity**, start with **SDR Brightness → Uniform**. Compare **MSI Default** and **Enhanced** on the same plain background at the same brightness. Press **OK** to confirm. If the menu asks for Uniform, check the SDR mode before trying again. To revert, select **MSI Default**, confirm and reopen the menu to check.
 
@@ -59,10 +61,12 @@ Premium Color, Game User and Pro User each have 14 colour values. The two User p
 
 ## What survives a restart?
 
-S23 saves changed extension settings automatically on confirmation, including edits made from Navi Key. The custom save covers the three sets of colour adjustments, Gamma, SDR Brightness, the selected DisplayPort Anti-Flicker level, the four Navi Key assignments and the Romanian language selection. Corner Uniformity and OSD Position are outside this saved set. Original MSI settings use the monitor's usual storage.
+**Press OK to save a change**, including from a Navi Key shortcut. On my monitor, saved values survived profile changes, unplugging the monitor and a firmware update. Future updates may handle these settings differently.
 
-**Settings → Reset → Yes** restores factory settings and clears the saved custom choices, including the inactive colour profiles. Select **No** to keep them. The added features remain available after a reset. If you were using Romanian, the menu returns to English.
+| Saved automatically | Current session only |
+|---|---|
+| Colour settings for Premium Color, Game User and Pro User, Gamma, SDR Brightness, DisplayPort Anti-Flicker level, four Navi Key assignments and the Romanian language selection | Corner Uniformity and OSD Position |
 
-On my unit, the settings survived the upgrade from S22 to S23. After I deliberately reset the monitor and disconnected and reconnected AC power, the old custom values stayed cleared. Other firmware transitions and recovery after a failed flash remain unverified.
+Original MSI settings use the monitor's usual storage. **Settings → Reset → Yes** clears saved custom values for all profiles, including inactive ones. The added features remain available. If you were using Romanian, the menu returns to English.
 
 If you're preparing to update, read the [installation guide and risks](INSTALL.md) first.

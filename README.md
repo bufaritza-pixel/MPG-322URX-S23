@@ -2,10 +2,24 @@
 
 [**S23 release**](https://github.com/bufaritza-pixel/MPG-322URX-S23/releases/tag/S23) · [Installation and file verification](INSTALL.md) · [Using the new controls](USAGE.md) · [Test data](#what-i-tested)
 
-I was disappointed that my 322URX on MSI FW.024 had no adjustable OLED Anti-Flicker PRO option. I could see dark areas pulsing with variable refresh rate enabled, and I wanted to keep Adaptive-Sync on. The three levels on the newer MPG 322UR QD-OLED X24 gave me a starting point. With help from ChatGPT and Codex, I modified the 322URX's own firmware. S23 is the version I'm running on my monitor.
+I wanted to keep Adaptive-Sync on without seeing dark scenes pulse. I was disappointed that my 322URX lacked adjustable OLED Anti-Flicker PRO, so I took inspiration from the 322UR X24 and started working on S23 with help from ChatGPT and Codex.
+
+## What S23 adds
+
+| Feature | What you can change |
+|---|---|
+| **OLED Anti-Flicker PRO** | Off and three levels over DisplayPort. At 4K 240 Hz the VRR range starts at 48, 60, 100 or 120 Hz respectively. |
+| **SDR Brightness** | Uniform, Dynamic (True Black 400 panel setting) and experimental Dynamic High (Peak 1000 panel setting). All three keep the signal in SDR. |
+| **Corner Uniformity** | Compare MSI Default with experimental Enhanced while using Uniform in SDR. |
+| **Colour and gamma** | Saturation, Hue, Six-Axis Color and Six-Axis Hue, with separate values for three profiles. Gamma offers Native, 2.0, 2.2 and 2.4. |
+| **Navi Key** | 20 shortcuts per joystick direction, up from 12. All eight added controls are available, including both hue editors. |
+| **OSD and language** | Move the menu with OSD Position, select Romanian and check the DisplayPort VRR range and DSC status on a second Service Info page. |
+| **Autosave and Reset** | Confirm changes with OK, including from shortcuts. Factory Reset clears saved custom settings across all profiles. |
+
+**What was already there?** Most of the image processing behind these options was already in the 322URX's stock MSI FW.024. That includes the colour routines, gamma tables and panel brightness commands. Much of the work was making those controls accessible from the monitor's menu. I added the menu logic, adjustable DisplayPort profiles, shortcuts, Romanian translation and the code that saves and resets settings. I have no evidence that MSI tested or approved S23 or these particular combinations.
 
 > [!WARNING]
-> **Unofficial firmware for the MPG 322URX QD-OLED only. Tested on one unit over DisplayPort.** MSI has not approved or supported this project. A failed flash can leave your monitor unusable. I haven't verified rollback or USB recovery. Custom firmware may affect warranty or service. The long-term effects of the experimental panel modes on wear and burn-in are unknown. Use at your own risk. Do not install on the 321URX, 322UR X24 or any other model.
+> **Unofficial firmware for the MPG 322URX QD-OLED only. Tested on one unit over DisplayPort.** This is an independent project with no MSI endorsement. A failed flash can leave your monitor unusable. I haven't verified rollback or USB recovery. Custom firmware may affect warranty or service. The long-term effects of the experimental panel modes on wear and burn-in are unknown. Use at your own risk. Do not install on the 321URX, 322UR X24 or any other model.
 
 ## Start here
 
@@ -29,44 +43,39 @@ Enable Adaptive-Sync and VRR in your driver, then open **Gaming → OLED Anti-Fl
 
 Each level raises the lower limit in the DisplayPort EDID. At 80 fps, for example, you're inside the Level 1 range and below the Level 2 range. The GPU may repeat frames to stay in range. The game still renders at 80 fps. A higher level isn't always better. **Settings → Service Info. → OK → Right** shows the advertised range and DSC status. HDMI and USB-C behaviour remain unverified.
 
-## Other changes
-
-| Menu | What you can do |
-|---|---|
-| Gaming → SDR Brightness | Choose Uniform, Dynamic or experimental Dynamic High. The input stays in SDR. |
-| Gaming → Corner Uniformity | In SDR Uniform, compare MSI Default and experimental Enhanced. |
-| Image | Set Saturation, Hue, Six-Axis Color, Six-Axis Hue and Gamma. The editors expose colour processing already present in FW.024. |
-| Navi Key | Assign any of 20 shortcuts to each direction, up from 12. All eight new controls are available, including both hue editors. |
-| Settings → OSD Position → Adjust | Press OK, move the menu with the joystick and confirm with OK. Position Reset recentres the menu. |
-| Settings → Language | Select Romanian. |
-
-**Saving and reset.** Confirm a change with OK, including from a Navi Key shortcut. The extension saves only changed values. Game User, Pro User and Premium Color each keep 14 colour values. The two User presets share the original numeric brightness control. Corner Uniformity and OSD Position are temporary. S23 fixes an issue in S22 where old custom values could return after a reset. **Settings → Reset → Yes** now clears saved extensions too, including inactive colour profiles. [Full guide and exceptions](USAGE.md)
-
 ## What I tested
 
-On my unit, profile switching, Navi Key edits and disconnecting AC power worked during development. I then upgraded from S22 to S23. All my saved settings survived the flash. I ran Reset and disconnected and reconnected AC power. The old settings stayed cleared. Other upgrade paths and hardware revisions remain unverified.
+**Settings and profiles.** On my monitor, changes confirmed with OK survived profile switches, unplugging the monitor and a firmware update. **Settings → Reset → Yes** cleared the saved values. OSD Position and Corner Uniformity last only for the current session. [Which settings are saved?](USAGE.md#what-survives-a-restart)
 
-The figures below come from earlier development builds on this same monitor. I didn't rerun every optical test on S23.
+**Picture quality.** I took the following phone measurements on the same monitor during development. They show how the settings behaved on my unit.
 
 ### Corner Uniformity
 
-I filmed a grey screen with my phone while changing the setting on S9. Enhanced brightened the four corners and the centre dimmed slightly. On the same camera scale, the gap fell from **11.7 to 3.1**. The maps use the same scale and exclude the menu. Exposure and lens shading can affect the result.
+I filmed a grey screen with my phone while switching from MSI Default to Enhanced. Enhanced brightened the four corners and the centre dimmed slightly. On the same camera scale, the gap fell from **11.7 to 3.1**. The maps use the same scale and exclude the menu. Exposure and lens shading can affect the result.
 
 ![Two heat maps made from the phone recording. Corner mean increased from 86.8 to 93.9 while the centre went from 98.5 to 97.0.](corner-uniformity.png)
 
 [Recording method and reversibility](corner-method.md) · [Grid data](corner-grid.csv) · [Summary data](corner-metrics.csv)
 
-The AORUS FO32U2 firmware provided a clue here. Its F07 and the 322URX FW.024 reference the same panel identifier, QMC315AA01-D01. Corner dimming can be part of OLED protection. I can't assess the long-term cost of changing it.
+The AORUS FO32U2 firmware provided a clue here. Its firmware and the 322URX firmware reference the same panel identifier, QMC315AA01-D01. Corner dimming can be part of OLED protection. I can't assess the long-term cost of changing it.
 
 ### Three SDR brightness modes
 
-With OSD brightness at 100 on S4, I varied the white area on a black screen. Uniform stayed nearly flat. At 5% white, the phone sensor read **603 / 1,088 / 1,833 lux** for Uniform / Dynamic / Dynamic High. At 100% the readings converged to **606 / 604 / 590 lux**. These readings depend on the sensor and its position. They cannot establish display luminance in nits. I flagged the 1% and 2% readings as unreliable and excluded them from the plot.
+| Mode | How it works in SDR |
+|---|---|
+| **Uniform** | Uses the standard SDR panel setting. Brightness stays nearly constant as the amount of white on screen changes. |
+| **Dynamic** | Reuses the **DisplayHDR True Black 400** panel brightness command. Small highlights get brighter as the rest of the picture gets darker. |
+| **Dynamic High** | Reuses the **HDR Peak 1000** panel brightness command. This experimental option gave the strongest boost to very small highlights on my unit. |
+
+The MSI 322UR X24 inspired Dynamic. Seeing how [APL Stabilize High on the Gigabyte AORUS FO32U2P](https://tftcentral.co.uk/reviews/gigabyte-aorus-fo32u2p) handled small highlights gave me the idea for Dynamic High. All three modes keep the input and colour processing in SDR. The HDR names identify which panel command is reused. Neither name guarantees a particular brightness in nits.
+
+With OSD brightness at 100, I varied the white area on a black screen. Uniform stayed nearly flat. At 5% white, the phone sensor read **603 / 1,088 / 1,833 lux** for Uniform / Dynamic / Dynamic High. At 100% the readings converged to **606 / 604 / 590 lux**. These readings depend on the sensor and its position. They cannot establish display luminance in nits. I flagged the 1% and 2% readings as unreliable and excluded them from the plot.
 
 ![Phone sensor readings for three SDR modes from 5 to 100 percent white area. Dynamic High has the largest increase at 5 percent.](sdr-brightness.png)
 
 [SDR readings and repeat check](sdr-brightness.csv)
 
-The X24's Dynamic mode inspired this experiment. S23 uses panel modes available on the 322URX. It does not include the X24's 14-point Custom HDR Graph.
+S23 does not include the X24's 14-point Custom HDR Graph.
 
 ### How close is Dynamic to the 2027 preview?
 

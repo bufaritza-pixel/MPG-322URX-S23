@@ -1,6 +1,6 @@
 # Installing S23 on the MSI MPG 322URX QD-OLED
 
-> **Unofficial firmware. Tested on one monitor.** I installed S23 over S22 on my own MPG 322URX QD-OLED using DisplayPort and MSI Gaming Intelligence on Windows. The base firmware is MSI FW.024. I haven't tested every hardware revision, a direct upgrade from every stock version, a rollback, or USB recovery after a failed flash.
+> **Unofficial firmware. Tested on one monitor.** I installed S23 on my own MPG 322URX QD-OLED using DisplayPort and MSI Gaming Intelligence on Windows. The base firmware is MSI FW.024. I haven't tested every hardware revision, a direct upgrade from every stock version, a rollback, or USB recovery after a failed flash.
 
 An incompatible image, failed update or power cut can leave the monitor without an image or a working USB updater. Repair may require a service centre. Custom firmware may also affect support or warranty coverage. If you cannot accept that risk, use [MSI's official firmware for this model](https://www.msi.com/Monitor/MPG-322URX-QD-OLED/support#firmware).
 
